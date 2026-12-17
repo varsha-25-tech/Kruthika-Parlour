@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients & Service Videos Gallery — Kruthika Makeup Studio & Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a href="index.html" class="breadcrumb">← Back to Home</a>
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <span class="eyebrow">Real Client & Studio Showcase</span>
+          <h1 class="section-title" style="font-size:clamp(2.2rem, 4.6vw, 3.6rem);">
+            Client Transformations & <span class="accent-serif">Service Videos</span>
+          </h1>
+          <p class="section-sub">
+            Watch real treatment reels, client bridal transformations, and our luxury salon interiors &amp; awards straight from our Bangarapet &amp; Kolar studios.
+          </p>
+        </div>
+
+        <div class="menu-tabs" id="gallery-tabs" role="tablist"></div>
+      </div>
+    </section>
+
+    <section class="section-pad gallery-section gallery-page-section">
+      <div class="container">
+        <div class="gallery-masonry" id="full-gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const media = window.KRUTHIKA_DATA.galleryMedia;
+      const tabsEl = document.getElementById("gallery-tabs");
+      const gridEl = document.getElementById("full-gallery-grid");
+      let activeType = "all";
+
+      const videoCount = media.filter(m => m.type === "video").length;
+      const clientPhotoCount = media.filter(m => m.type === "image" && m.group !== "salon").length;
+      const salonPhotoCount = media.filter(m => m.type === "image" && m.group === "salon").length;
+
+      const render = () => {
+        const tabs = [
+          { id: "all", label: `All Media (${media.length})` },
+          { id: "video", label: `Service Videos (${videoCount})` },
+          { id: "client", label: `Client Photos (${clientPhotoCount})` },
+          { id: "salon", label: `Salon Photos (${salonPhotoCount})` }
+        ];
+        tabsEl.innerHTML = tabs.map(t => `
+          <button type="button" class="menu-tab ${activeType === t.id ? "active" : ""}" data-type="${t.id}">${t.label}</button>
+        `).join("");
+
+        tabsEl.querySelectorAll(".menu-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeType = btn.dataset.type;
+            render();
+          });
+        });
+
+        const filtered = media.filter(m => {
+          if (activeType === "all") return true;
+          if (activeType === "video") return m.type === "video";
+          if (activeType === "client") return m.type === "image" && m.group !== "salon";
+          if (activeType === "salon") return m.type === "image" && m.group === "salon";
+          return true;
+        });
+        gridEl.innerHTML = filtered.map(m => window.createGalleryCardHTML(m)).join("");
+        window.kruthikaObserveReveals();
+      };
+
+      render();
+    })();
+  </script>
+</body>
+</html>

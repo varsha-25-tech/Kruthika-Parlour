@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book an Appointment — Kruthika Makeup Studio & Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a href="index.html" class="breadcrumb">← Back to Home</a>
+        <div class="section-header" style="margin-bottom:0;">
+          <span class="eyebrow">VIP Studio Reservations</span>
+          <h1 class="section-title" style="font-size:clamp(2.2rem, 4.6vw, 3.6rem);">
+            Book Your <span class="accent-serif">Luxury Session</span>
+          </h1>
+          <p class="section-sub">
+            Reserve bridal trials, haircuts, keratin care, facials, or nail art at any of our 3 branches.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad booking-section">
+      <div class="container">
+        <div class="booking-shell reveal is-visible">
+          <div class="booking-aside">
+            <div>
+              <img src="assets/images/svc-airbrush.jpg" alt="Kruthika Makeup Studio Bridal Artistry" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; margin-bottom:1.25rem;">
+              <h2 class="font-serif" style="margin:0 0 0.5rem; font-size:1.55rem;">3 Convenient Branches</h2>
+              <p style="margin:0 0 1rem; color:var(--ink-secondary); font-size:0.92rem;">
+                Need an early-morning Muhurtham slot (5:00 AM onwards)? Mention your wedding time in the notes and our bridal team will coordinate directly.
+              </p>
+              <div style="display:grid; gap:0.5rem; font-size:0.88rem; color:var(--ink-primary);">
+                <div><strong>1. Bangarapet Flagship:</strong> X5WM+V59, Harati Main Rd, Karahalli</div>
+                <div><strong>2. Kolar Signature Studio:</strong> MG Road Corridor, Kolar</div>
+                <div><strong>3. Bangarapet–KGF Bridal Lounge:</strong> Highway Bridal Suite</div>
+              </div>
+            </div>
+            <a href="menu.html" class="btn btn-outline">Browse Full Menu Prices →</a>
+          </div>
+
+          <form id="page-booking-form" class="form-grid">
+            <div class="form-field">
+              <label for="pb-name">Your Full Name</label>
+              <input id="pb-name" name="name" type="text" placeholder="e.g., Kavya Prakash" required>
+            </div>
+            <div class="form-field">
+              <label for="pb-phone">Phone / WhatsApp Number</label>
+              <input id="pb-phone" name="phone" type="tel" placeholder="+91 98800 26646" required>
+            </div>
+            <div class="form-field">
+              <label for="pb-branch">Select Branch</label>
+              <select id="pb-branch" name="branch"></select>
+            </div>
+            <div class="form-field">
+              <label for="pb-category">Filter by Category</label>
+              <select id="pb-category" name="category"></select>
+            </div>
+            <div class="form-field full">
+              <label for="pb-service">Select Service (All 45 Services Listed)</label>
+              <select id="pb-service" name="service"></select>
+            </div>
+            <div class="form-field">
+              <label for="pb-date">Preferred Date</label>
+              <input id="pb-date" name="date" type="date" required>
+            </div>
+            <div class="form-field">
+              <label for="pb-time">Preferred Time</label>
+              <select id="pb-time" name="time">
+                <option value="06:00 AM (Bridal)">06:00 AM — Early Bridal Slot</option>
+                <option value="10:00 AM">10:00 AM — Morning</option>
+                <option value="12:00 PM">12:00 PM — Midday</option>
+                <option value="02:30 PM">02:30 PM — Afternoon</option>
+                <option value="05:00 PM">05:00 PM — Evening</option>
+                <option value="07:00 PM">07:00 PM — Late Evening</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="pb-notes">Special Requests</label>
+              <textarea id="pb-notes" name="notes" rows="3" placeholder="Bridal event dates, hair length, sensitive skin preferences..."></textarea>
+            </div>
+            <div class="form-field full">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Appointment via WhatsApp →</button>
+              <div id="page-booking-confirm" class="booking-confirmation" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.initBookingForm("page-booking-form", "page-booking-confirm");
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "project": "Kruthika Makeup Studio & Salon Website",
+  "theme": "Light, colourful luxury editorial (strictly no dark mode)",
+  "stories": [
+    {
+      "id": "S1",
+      "title": "Design system, Ralph scaffolding & bespoke AI imagery",
+      "status": "done"
+    },
+    {
+      "id": "S2",
+      "title": "Shared luxury service catalog, navigation & scroll-reveal system",
+      "status": "done"
+    },
+    {
+      "id": "S3",
+      "title": "Homepage with logo intro, full-wide hero, creative shape menu, 1500+ counter, Google reviews, 3 branches & booking",
+      "status": "done"
+    },
+    {
+      "id": "S4",
+      "title": "Dedicated Luxury Menu page and individual pages for every service section",
+      "status": "done"
+    },
+    {
+      "id": "S5",
+      "title": "Responsive verification & visual inspection",
+      "status": "done"
+    }
+  ]
+}

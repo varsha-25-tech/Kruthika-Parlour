@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury Service Menu — Kruthika Makeup Studio & Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a href="index.html" class="breadcrumb">← Back to Home</a>
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <span class="eyebrow">Complete Luxury Catalogue</span>
+          <h1 class="section-title" style="font-size:clamp(2.2rem, 4.6vw, 3.6rem);">
+            The <span class="accent-serif">Kruthika Luxury Menu</span>
+          </h1>
+          <p class="section-sub">
+            Search any treatment or switch categories below—our luxury studio imagery blends gently into the menu background.
+          </p>
+        </div>
+
+        <div class="menu-tabs" id="full-menu-tabs" role="tablist"></div>
+
+        <div class="menu-search-wrap">
+          <label for="menu-search" style="position:absolute; width:1px; height:1px; overflow:hidden;">Search services</label>
+          <input id="menu-search" class="menu-search-input" type="search" placeholder="Search services (e.g., Bridal, Wolf Cut, Keratin, Facial, Saree Folding)...">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad menu-bg-section">
+      <div class="menu-bg-media" aria-hidden="true">
+        <div class="menu-bg-sticky">
+          <img id="menu-bg-img" src="assets/images/hero-studio.jpg" alt="">
+        </div>
+      </div>
+      <div class="menu-bg-scrim" aria-hidden="true"></div>
+      <div class="container menu-bg-content">
+        <div id="menu-section-bar" class="menu-section-banner"></div>
+        <div class="services-grid" id="full-menu-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const data = window.KRUTHIKA_DATA;
+      const tabsEl = document.getElementById("full-menu-tabs");
+      const gridEl = document.getElementById("full-menu-grid");
+      const bgImgEl = document.getElementById("menu-bg-img");
+      const barEl = document.getElementById("menu-section-bar");
+      const searchEl = document.getElementById("menu-search");
+      if (searchEl) {
+        const dl = document.createElement("datalist");
+        dl.id = "menu-suggestions";
+        dl.innerHTML = data.categories.flatMap(c => c.items.map(s => `<option value="${s.name}">`)).join("");
+        searchEl.parentNode.appendChild(dl);
+        searchEl.setAttribute("list", "menu-suggestions");
+      }
+      let activeCat = "all";
+      let query = "";
+
+      const totalCount = data.categories.reduce((acc, c) => acc + c.items.length, 0);
+
+      const render = () => {
+        const tabs = [{ id: "all", title: `All Services (${totalCount})` }].concat(
+          data.categories.map(c => ({ id: c.id, title: `${c.title} (${c.items.length})` }))
+        );
+        tabsEl.innerHTML = tabs.map(t => `
+          <button type="button" class="menu-tab ${activeCat === t.id ? "active" : ""}" data-id="${t.id}">${t.title}</button>
+        `).join("");
+
+        tabsEl.querySelectorAll(".menu-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.dataset.id;
+            render();
+          });
+        });
+
+        const selectedCat = data.categories.find(c => c.id === activeCat);
+        if (selectedCat) {
+          bgImgEl.src = selectedCat.heroImage;
+          barEl.innerHTML = `
+            <div>
+              <span class="tag-pill">${selectedCat.knTitle}</span>
+              <h2 class="font-serif" style="margin:0.3rem 0 0; font-size:clamp(1.6rem, 3vw, 2.2rem);">${selectedCat.title}</h2>
+            </div>
+            <a href="${selectedCat.page}" class="btn btn-primary btn-sm">Open ${selectedCat.title} Page →</a>
+          `;
+        } else {
+          bgImgEl.src = "assets/images/hero-studio.jpg";
+          barEl.innerHTML = `
+            <div>
+              <span class="tag-pill">Complete Menu • ${totalCount} Services</span>
+              <h2 class="font-serif" style="margin:0.3rem 0 0; font-size:clamp(1.6rem, 3vw, 2.2rem);">All Salon & Bridal Treatments</h2>
+            </div>
+            <a href="booking.html" class="btn btn-primary btn-sm">Book Appointment →</a>
+          `;
+        }
+
+        const selectedCats = activeCat === "all" ? data.categories : data.categories.filter(c => c.id === activeCat);
+        const q = query.trim().toLowerCase();
+        const cards = [];
+        selectedCats.forEach(c => {
+          c.items.forEach(item => {
+            const hay = `${item.name} ${item.kn} ${item.desc} ${item.tag} ${item.price} ${c.title}`.toLowerCase();
+            if (!q || hay.includes(q)) {
+              cards.push(window.createServiceCardHTML(item, c.id));
+            }
+          });
+        });
+
+        gridEl.innerHTML = cards.length
+          ? cards.join("")
+          : `<div style="grid-column:1/-1; text-align:center; padding:3rem; background:rgba(255,255,255,0.92); border-radius:24px; border:1px solid var(--border-soft);">
+               <h3 class="font-serif" style="margin:0 0 0.5rem;">No matching treatments found</h3>
+               <p style="margin:0; color:var(--ink-secondary);">Try clearing your search or selecting "All Services".</p>
+             </div>`;
+
+        window.kruthikaObserveReveals();
+      };
+
+      searchEl.addEventListener("input", (e) => {
+        query = e.target.value;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
